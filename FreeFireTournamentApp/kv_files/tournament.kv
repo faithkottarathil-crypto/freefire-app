@@ -1,0 +1,142 @@
+<TournamentDetailsScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Tournament Details"
+            elevation: 3
+            left_action_items: [["arrow-left", lambda x: root.go_back()]]
+        
+        ScrollView:
+            MDBoxLayout:
+                orientation: 'vertical'
+                spacing: dp(15)
+                padding: dp(20)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                MDCard:
+                    orientation: 'vertical'
+                    padding: dp(15)
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    
+                    MDLabel:
+                        id: title
+                        text: "Tournament Title"
+                        font_style: "H5"
+                    
+                    MDLabel:
+                        id: description
+                        text: "Description"
+                        font_style: "Body1"
+                        theme_text_color: "Secondary"
+                    
+                    MDBoxLayout:
+                        orientation: 'horizontal'
+                        size_hint_y: None
+                        height: dp(40)
+                        
+                        MDIcon:
+                            icon: "cash"
+                            size_hint_x: None
+                            width: dp(30)
+                        
+                        MDLabel:
+                            id: entry_fee
+                            text: "Entry Fee: ₹0"
+                    
+                    MDBoxLayout:
+                        orientation: 'horizontal'
+                        size_hint_y: None
+                        height: dp(40)
+                        
+                        MDIcon:
+                            icon: "trophy"
+                            size_hint_x: None
+                            width: dp(30)
+                        
+                        MDLabel:
+                            id: prize_pool
+                            text: "Prize Pool: ₹0"
+                    
+                    MDBoxLayout:
+                        orientation: 'horizontal'
+                        size_hint_y: None
+                        height: dp(40)
+                        
+                        MDIcon:
+                            icon: "calendar"
+                            size_hint_x: None
+                            width: dp(30)
+                        
+                        MDLabel:
+                            id: date_time
+                            text: "Date: Not set"
+                    
+                    MDBoxLayout:
+                        orientation: 'horizontal'
+                        size_hint_y: None
+                        height: dp(40)
+                        
+                        MDIcon:
+                            icon: "map-marker"
+                            size_hint_x: None
+                            width: dp(30)
+                        
+                        MDLabel:
+                            id: map_type
+                            text: "Map: Bermuda | Type: Squad"
+                    
+                    MDBoxLayout:
+                        orientation: 'horizontal'
+                        size_hint_y: None
+                        height: dp(40)
+                        
+                        MDIcon:
+                            icon: "account-group"
+                            size_hint_x: None
+                            width: dp(30)
+                        
+                        MDLabel:
+                            id: participants
+                            text: "Participants: 0/0"
+                    
+                    MDBoxLayout:
+                        orientation: 'horizontal'
+                        size_hint_y: None
+                        height: dp(40)
+                        
+                        MDIcon:
+                            icon: "key"
+                            size_hint_x: None
+                            width: dp(30)
+                        
+                        MDLabel:
+                            id: room_info
+                            text: "Room details will be shared later"
+                            theme_text_color: "Secondary"
+                
+                MDLabel:
+                    text: "Participants List"
+                    font_style: "H6"
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                
+                MDCard:
+                    orientation: 'vertical'
+                    padding: dp(10)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    
+                    MDList:
+                        id: participants_list
+                
+                MDRaisedButton:
+                    id: join_button
+                    text: "Join Tournament"
+                    size_hint_y: None
+                    height: dp(50)
+                    on_release: root.join_tournament()
+                    md_bg_color: app.theme_cls.primary_color

@@ -1,0 +1,4 @@
+kivy==2.1.0
+kivymd==1.1.1
+buildozer==1.4.0
+pillow==9.5.0

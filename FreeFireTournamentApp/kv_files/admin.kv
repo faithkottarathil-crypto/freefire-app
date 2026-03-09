@@ -1,0 +1,48 @@
+<AdminPanel>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Admin Panel"
+            elevation: 3
+            left_action_items: [["arrow-left", lambda x: root.go_back()]]
+        
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(5)
+            padding: [dp(10), dp(5)]
+            
+            MDRectangleFlatButton:
+                text: "Tournaments"
+                on_release: root.load_data('tournaments')
+            
+            MDRectangleFlatButton:
+                text: "Users"
+                on_release: root.load_data('users')
+            
+            MDRectangleFlatButton:
+                text: "Transactions"
+                on_release: root.load_data('transactions')
+            
+            MDRectangleFlatButton:
+                text: "Stats"
+                on_release: root.load_data('stats')
+        
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: dp(50)
+            padding: [dp(10), 0]
+            
+            MDRaisedButton:
+                text: "CREATE TOURNAMENT"
+                on_release: root.show_create_tournament()
+                md_bg_color: app.theme_cls.primary_color
+        
+        ScrollView:
+            MDList:
+                id: admin_content
+                spacing: dp(5)
+                padding: dp(10)

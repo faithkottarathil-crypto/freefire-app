@@ -1,0 +1,73 @@
+<RegisterScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: dp(10)
+        padding: dp(20)
+        
+        MDTopAppBar:
+            title: "Register"
+            elevation: 3
+            left_action_items: [["arrow-left", lambda x: root.go_back()]]
+        
+        ScrollView:
+            MDBoxLayout:
+                orientation: 'vertical'
+                spacing: dp(15)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                MDTextField:
+                    id: username
+                    hint_text: "Username"
+                    icon_right: "account"
+                    mode: "rectangle"
+                
+                MDTextField:
+                    id: email
+                    hint_text: "Email Address"
+                    icon_right: "email"
+                    mode: "rectangle"
+                
+                MDTextField:
+                    id: full_name
+                    hint_text: "Full Name"
+                    icon_right: "badge-account"
+                    mode: "rectangle"
+                
+                MDTextField:
+                    id: phone
+                    hint_text: "Phone Number"
+                    icon_right: "phone"
+                    mode: "rectangle"
+                    input_filter: "int"
+                    max_text_length: 10
+                
+                MDTextField:
+                    id: freefire_id
+                    hint_text: "FreeFire ID"
+                    icon_right: "gamepad"
+                    mode: "rectangle"
+                
+                MDTextField:
+                    id: password
+                    hint_text: "Password"
+                    icon_right: "lock"
+                    password: True
+                    mode: "rectangle"
+                
+                MDTextField:
+                    id: confirm_password
+                    hint_text: "Confirm Password"
+                    icon_right: "lock-check"
+                    password: True
+                    mode: "rectangle"
+                
+                MDRaisedButton:
+                    text: "REGISTER"
+                    size_hint_x: None
+                    width: dp(200)
+                    pos_hint: {"center_x": 0.5}
+                    on_release: root.do_register()
+                    md_bg_color: app.theme_cls.primary_color
+                    size_hint_y: None
+                    height: dp(50)

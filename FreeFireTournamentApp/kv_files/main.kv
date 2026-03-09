@@ -1,0 +1,92 @@
+<MainScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "FreeFire Tournaments"
+            elevation: 3
+            left_action_items: [["refresh", lambda x: root.refresh()]]
+            right_action_items: [
+                ["bell", lambda x: root.open_notifications()],
+                ["account", lambda x: root.open_profile()],
+                ["cog", lambda x: root.open_admin() if root.user_data and root.user_data['is_admin'] else None]
+            ]
+            
+            MDLabel:
+                id: notification_badge
+                text: "0"
+                size_hint: None, None
+                size: dp(20), dp(20)
+                pos_hint: {"center_x": 0.95, "center_y": 0.8}
+                color: 1,1,1,1
+                theme_text_color: "Custom"
+                md_bg_color: 1,0,0,1
+                halign: "center"
+                valign: "middle"
+                opacity: 0
+        
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: dp(60)
+            padding: dp(10)
+            
+            MDLabel:
+                id: user_label
+                text: "Welcome!"
+                font_style: "Subtitle1"
+                size_hint_x: 0.6
+            
+            MDBoxLayout:
+                orientation: "horizontal"
+                size_hint_x: 0.4
+                spacing: dp(5)
+                
+                MDIcon:
+                    icon: "wallet"
+                    size_hint_x: None
+                    width: dp(30)
+                
+                MDLabel:
+                    id: balance_label
+                    text: "₹0"
+                    font_style: "Subtitle1"
+                
+                MDFlatButton:
+                    text: "+"
+                    on_release: root.open_wallet()
+        
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(5)
+            padding: [dp(10), 0]
+            
+            MDRectangleFlatButton:
+                text: "Upcoming"
+                on_release: root.load_tournaments('upcoming')
+            
+            MDRectangleFlatButton:
+                text: "Ongoing"
+                on_release: root.load_tournaments('ongoing')
+            
+            MDRectangleFlatButton:
+                text: "Completed"
+                on_release: root.load_tournaments('completed')
+            
+            MDRectangleFlatButton:
+                text: "Leaderboard"
+                on_release: root.open_leaderboard()
+        
+        ScrollView:
+            MDList:
+                id: tournaments_list
+                spacing: dp(5)
+                padding: dp(10)
+        
+        MDRectangleFlatButton:
+            text: "LOGOUT"
+            size_hint_y: None
+            height: dp(40)
+            on_release: root.logout()

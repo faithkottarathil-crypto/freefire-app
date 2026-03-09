@@ -1,0 +1,86 @@
+<AddFundsScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        
+        MDTopAppBar:
+            title: "Add Funds"
+            elevation: 3
+            left_action_items: [["arrow-left", lambda x: root.go_back()]]
+        
+        MDBoxLayout:
+            orientation: 'vertical'
+            spacing: dp(20)
+            padding: dp(20)
+            
+            MDCard:
+                orientation: 'vertical'
+                padding: dp(20)
+                spacing: dp(20)
+                size_hint_y: None
+                height: dp(200)
+                
+                MDLabel:
+                    text: "Enter Amount"
+                    font_style: "H6"
+                    halign: "center"
+                
+                MDTextField:
+                    id: amount
+                    hint_text: "Amount (₹)"
+                    input_filter: "float"
+                    mode: "rectangle"
+                    size_hint_x: None
+                    width: dp(200)
+                    pos_hint: {"center_x": 0.5}
+                
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: dp(50)
+                    pos_hint: {"center_x": 0.5}
+                    
+                    MDRaisedButton:
+                        text: "₹100"
+                        on_release: setattr(amount, 'text', '100')
+                    
+                    MDRaisedButton:
+                        text: "₹500"
+                        on_release: setattr(amount, 'text', '500')
+                    
+                    MDRaisedButton:
+                        text: "₹1000"
+                        on_release: setattr(amount, 'text', '1000')
+            
+            MDCard:
+                orientation: 'vertical'
+                padding: dp(20)
+                spacing: dp(10)
+                size_hint_y: None
+                height: dp(120)
+                
+                MDLabel:
+                    text: "Payment Methods"
+                    font_style: "Subtitle1"
+                
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    spacing: dp(10)
+                    
+                    MDRaisedButton:
+                        text: "UPI"
+                        on_release: root.process_payment()
+                    
+                    MDRaisedButton:
+                        text: "Card"
+                        on_release: root.process_payment()
+                    
+                    MDRaisedButton:
+                        text: "NetBanking"
+                        on_release: root.process_payment()
+            
+            MDLabel:
+                text: "Note: This is a demo. In production, you would integrate with payment gateways like Razorpay, Paytm, etc."
+                font_style: "Caption"
+                theme_text_color: "Secondary"
+                halign: "center"

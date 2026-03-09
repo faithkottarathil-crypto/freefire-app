@@ -1,0 +1,73 @@
+<LoginScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: dp(20)
+        padding: dp(20)
+        
+        Image:
+            source: 'assets/logo.png'
+            size_hint_y: 0.3
+            allow_stretch: True
+            keep_ratio: True
+            opacity: 0.9
+        
+        MDLabel:
+            text: "FreeFire Tournament"
+            halign: "center"
+            font_style: "H4"
+            size_hint_y: None
+            height: self.texture_size[1]
+            theme_text_color: "Primary"
+        
+        MDLabel:
+            text: "Login to your account"
+            halign: "center"
+            font_style: "Subtitle1"
+            size_hint_y: None
+            height: self.texture_size[1]
+            theme_text_color: "Secondary"
+        
+        MDTextField:
+            id: username
+            hint_text: "Username"
+            icon_right: "account"
+            mode: "rectangle"
+            size_hint_x: None
+            width: dp(300)
+            pos_hint: {"center_x": 0.5}
+        
+        MDTextField:
+            id: password
+            hint_text: "Password"
+            icon_right: "lock"
+            password: True
+            mode: "rectangle"
+            size_hint_x: None
+            width: dp(300)
+            pos_hint: {"center_x": 0.5}
+        
+        MDRaisedButton:
+            text: "LOGIN"
+            size_hint_x: None
+            width: dp(200)
+            pos_hint: {"center_x": 0.5}
+            on_release: root.do_login()
+            md_bg_color: app.theme_cls.primary_color
+        
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: dp(40)
+            spacing: dp(10)
+            pos_hint: {"center_x": 0.5}
+            
+            MDLabel:
+                text: "Don't have an account?"
+                halign: "right"
+                theme_text_color: "Secondary"
+            
+            MDTextButton:
+                text: "Register"
+                on_release: root.show_register()
+                theme_text_color: "Custom"
+                text_color: app.theme_cls.primary_color
